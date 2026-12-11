@@ -31,8 +31,6 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          attestations: false   # Sigstore/Rekor outage made signing fail; re-enable later
 
   github-release:
     needs: build

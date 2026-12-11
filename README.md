@@ -8,6 +8,10 @@ It also suggests `odoo.conf` and PostgreSQL settings and writes a Markdown repor
 odoo-sizer run --site https://staging.example.com --users 300 --ssh root@staging-server
 ```
 
+![odoo-sizer logplan demo](docs/demo.gif)
+
+*Real output of `odoo-sizer logplan` on a small synthetic log. Regenerate with `scripts/make-demo-gif.py`.*
+
 What happens, with no manual steps:
 
 1. **Benchmark**: single-core and multi-core CPU score of the machine you run it on.
