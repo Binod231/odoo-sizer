@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+odoo-sizer-*/
+results.json
+timeline.csv
+*.log

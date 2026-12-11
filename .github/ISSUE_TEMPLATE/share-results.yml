@@ -1,0 +1,35 @@
+name: Share your results
+description: Tell us how the recommendation compared with what you really needed. This improves the model.
+labels: ["results"]
+body:
+  - type: input
+    id: odoo
+    attributes:
+      label: Odoo version and edition
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Server hardware (CPU model, cores, RAM, disk type)
+    validations:
+      required: true
+  - type: textarea
+    id: predicted
+    attributes:
+      label: What odoo-sizer recommended
+      description: Paste the Recommendation table from report.md.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What you actually needed or observed
+      description: Real peak users, CPU and RAM use, whether the recommendation was too small or too large.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: results.json (remove site names if private)
+      render: json
