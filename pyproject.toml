@@ -7,7 +7,7 @@ name = "odoo-sizer"
 version = "0.1.0"
 description = "Automated capacity sizing for Odoo (and other web apps): benchmark, load test, size, report."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = ["aiohttp>=3.8"]
 keywords = ["odoo", "capacity-planning", "sizing", "load-testing", "devops"]
