@@ -53,6 +53,20 @@ odoo-sizer plan results.json --users 500 \
   --price-vcpu 9 --price-ram-gb 3 --price-disk-gb 0.1 --onprem-capex 6000 --onprem-monthly 80
 ```
 
+## Example: sizing input from a real access log
+
+`logplan` on one day's log from a busy Odoo e-commerce site (8 vCPU server). It read the rotated, compressed log
+in 20 seconds at lowest CPU and disk priority and sent no traffic to the site:
+
+```
+$ nice -n 19 ionice -c3 odoo-sizer logplan <(zcat /var/log/nginx/odoo.access.log.14.gz)
+Page requests: 8530984 over 1440 active minutes
+Average 98.74 req/s, 95th-percentile minute 176.07 req/s, peak 222.42 req/s (minute 27/Nov/2026:07:26)
+```
+
+The count includes every non-static GET that returned 2xx/3xx, so crawlers and AJAX calls inflate it. Treat the
+peak as an upper bound on page views.
+
 ## Safety
 
 **Do not load-test production.** The load test sends real traffic and can slow or break a live site. Use a
