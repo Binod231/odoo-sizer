@@ -24,7 +24,7 @@ pip install odoo-sizer        # once published; until then:
 pip install -e .
 ```
 
-Python 3.9+. The load test reads CPU and RAM from `/proc`, so the server under test must be Linux
+Python 3.10+. The load test reads CPU and RAM from `/proc`, so the server under test must be Linux
 (use `--ssh user@server` when you run the tool from another machine; key-based login required).
 
 ## Usage
