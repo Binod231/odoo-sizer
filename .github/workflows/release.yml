@@ -31,6 +31,8 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: false   # Sigstore Rekor returns HTTP 500 on signing (seen 2026-12-11); retry later
 
   github-release:
     needs: build
