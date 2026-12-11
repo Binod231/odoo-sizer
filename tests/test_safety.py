@@ -48,3 +48,15 @@ def test_log_stats_and_assumed_sizing(tmp_path):
                        {"cores": 1, "ram_gb": 0, "min_free_ram_pct": 100},
                        sizing.Target(rps=100), profiles.get("odoo"))
     assert plan.confidence == "low" and plan.vcpu == 15  # 100 / 10 / 0.7 = 14.3 -> 15
+
+
+def test_log_stats_reads_gzip_and_stdin(tmp_path, monkeypatch):
+    import gzip, io, sys
+    line = '1.1.1.1 - - [10/Dec/2026:10:00:%02d +0000] "GET /shop HTTP/1.1" 200 5 "-" "x"\n'
+    text = "".join(line % (i % 60) for i in range(120))
+    gz = tmp_path / "a.log.gz"
+    with gzip.open(gz, "wt") as f:
+        f.write(text)
+    assert log_stats(str(gz))["peak_rps"] == 2.0
+    monkeypatch.setattr(sys, "stdin", io.StringIO(text))
+    assert log_stats("-")["requests"] == 120

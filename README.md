@@ -59,9 +59,19 @@ odoo-sizer plan results.json --users 500 \
 in 20 seconds at lowest CPU and disk priority and sent no traffic to the site:
 
 ```
-$ nice -n 19 ionice -c3 odoo-sizer logplan <(zcat /var/log/nginx/odoo.access.log.14.gz)
+$ nice -n 19 ionice -c3 odoo-sizer logplan /var/log/nginx/odoo.access.log.14.gz
 Page requests: 8530984 over 1440 active minutes
 Average 98.74 req/s, 95th-percentile minute 176.07 req/s, peak 222.42 req/s (minute 27/Nov/2026:07:26)
+```
+
+Logs can be plain files, `.gz` files, or `-` for stdin (`zcat a.gz b.gz | odoo-sizer logplan -`).
+See [docs/sample-report.md](docs/sample-report.md) for what a full report looks like (format demo, not real data).
+
+With Docker (no Python install needed):
+
+```
+docker build -t odoo-sizer .
+docker run --rm -v /var/log/nginx:/data:ro odoo-sizer logplan /data/odoo.access.log.14.gz
 ```
 
 The count includes every non-static GET that returned 2xx/3xx, so crawlers and AJAX calls inflate it. Treat the

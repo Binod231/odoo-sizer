@@ -3,6 +3,8 @@ lowered automatically so server CPU sits in a target band, then the throughput i
 """
 import asyncio
 import collections
+import contextlib
+import gzip
 import os
 import random
 import re
@@ -75,10 +77,23 @@ def pct(values, p):
     return v[min(len(v) - 1, int(len(v) * p / 100))]
 
 
+@contextlib.contextmanager
+def open_log(path):
+    """Open a text log. Supports plain files, .gz files and '-' for stdin."""
+    if path == "-":
+        yield sys.stdin
+    elif path.endswith(".gz"):
+        with gzip.open(path, "rt", errors="ignore") as f:
+            yield f
+    else:
+        with open(path, errors="ignore") as f:
+            yield f
+
+
 def parse_log(path, skip_prefixes=(), cap=300000):
     """Return (paths, peak_requests_per_second) from an nginx/apache combined access log."""
     paths, per_min, n = [], collections.Counter(), 0
-    with open(path, errors="ignore") as f:
+    with open_log(path) as f:
         for line in f:
             m = LOG_RE.search(line)
             if not m:
@@ -100,7 +115,7 @@ def parse_log(path, skip_prefixes=(), cap=300000):
 def log_stats(path, skip_prefixes=()):
     """Passive analysis of an access log. Sends no traffic."""
     per_min, total = collections.Counter(), 0
-    with open(path, errors="ignore") as f:
+    with open_log(path) as f:
         for line in f:
             m = LOG_RE.search(line)
             if not m:
